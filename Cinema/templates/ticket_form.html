@@ -1,0 +1,28 @@
+{% extends 'layout.html' %}
+{% block content %}
+    <h1>{{ 'Оновити' if ticket else 'Створити' }} квиток</h1>
+    <form method="POST">
+        <p>
+            <label>Сеанс:</label><br>
+            <select name="session_id" required>
+                {% for session in sessions %}
+                    <option value="{{ session.id }}" {% if ticket and ticket.session_id == session.id %}selected{% endif %}>
+                        {{ session.movie_title }}
+                    </option>
+                {% endfor %}
+            </select>
+        </p>
+        <p>
+            <label>Ціна (грн):</label><br>
+            <input type="number" step="0.01" name="price" value="{{ ticket.price if ticket else '' }}" required>
+        </p>
+        <p>
+            <label>
+                <input type="checkbox" name="is_sold" {% if ticket and ticket.is_sold %}checked{% endif %}>
+                Продано
+            </label>
+        </p>
+        <button type="submit">Зберегти</button>
+        <a href="{{ url_for('index') }}">Скасувати</a>
+    </form>
+{% endblock %}
